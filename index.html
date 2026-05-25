@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Boot</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+        }
+
+        #screen_container {
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="screen_container"></div>
+
+<script src="libv86.js"></script>
+
+<script>
+window.addEventListener("load", () => {
+
+    new V86({
+        wasm_path: "v86.wasm",
+
+        screen_container: document.getElementById("screen_container"),
+
+        memory_size: 256 * 1024 * 1024,
+
+        bios: {
+            url: "seabios.bin"
+        },
+
+        vga_bios: {
+            url: "vgabios.bin"
+        },
+
+        cdrom: {
+            url: "boot.iso"
+        },
+
+        boot_order: 0x132,
+
+        autostart: true
+    });
+
+});
+</script>
+
+</body>
+</html>
